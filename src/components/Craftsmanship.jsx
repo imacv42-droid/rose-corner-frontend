@@ -1,8 +1,8 @@
 const pillars = [
-  { n: "01", title: "Tender Dawn Sorting", body: "Each blossom is inspected for stem strength, symmetry, and petal fullness before threading." },
-  { n: "02", title: "Pure Cotton Core", body: "We reject synthetic cords. Our maalai utilize breathable hand-spun cotton cords that preserve moisture naturally." },
-  { n: "03", title: "Cushioned Ergonomics", body: "Neckbands are specifically feathered with soft rose linings to protect delicate bridal skin throughout long rituals." },
-  { n: "04", title: "Timed Muhurtham Drop", body: "Delivered within 90 minutes of the ceremonial exchange in sealed cold transport." },
+  { id: "pillar-dawn", n: "01", title: "Tender Dawn Sorting", body: "Each blossom is inspected for stem strength, symmetry, and petal fullness before threading." },
+  { id: "pillar-cotton", n: "02", title: "Pure Cotton Core", body: "We reject synthetic cords. Our maalai utilize breathable hand-spun cotton cords that preserve moisture naturally." },
+  { id: "pillar-ergonomics", n: "03", title: "Cushioned Ergonomics", body: "Neckbands are specifically feathered with soft rose linings to protect delicate bridal skin throughout long rituals." },
+  { id: "pillar-drop", n: "04", title: "Timed Muhurtham Drop", body: "Delivered within 90 minutes of the ceremonial exchange in sealed cold transport." },
 ];
 
 export default function Craftsmanship() {
@@ -15,7 +15,7 @@ export default function Craftsmanship() {
             <small>Atelier heritage</small>
             <strong>40 Years of Agamic Floristry</strong>
           </div>
-          <div className="cold">
+          <div className="cold" id="cold-chain">
             <b>❄ Cold Chain Delivery</b>
             <p>Temperature maintained at 12°C from Madurai &amp; Nilgiris farms straight to the mandapam stage.</p>
           </div>
@@ -26,14 +26,14 @@ export default function Craftsmanship() {
           <p className="lead">A wedding garland is not merely ornamental—it is a sacred seal of devotion, blessed with the aroma of auspicious beginnings. Our atelier honors ancient South Indian knotting principles that keep blooms buoyant, fresh, and fragrance-rich for over eighteen continuous hours.</p>
           <div className="pillars">
             {pillars.map((p) => (
-              <div className="pillar" key={p.n}>
+              <div className="pillar" id={p.id} key={p.id}>
                 <span className="pn">{p.n}</span>
                 <h3>{p.title}</h3>
                 <p>{p.body}</p>
               </div>
             ))}
           </div>
-          <a href="#" className="more">Read Our Heritage Manual &amp; Bloom Guide →</a>
+          <a href="#contact" className="more">Read Our Heritage Manual &amp; Bloom Guide →</a>
         </div>
       </div>
     </section>

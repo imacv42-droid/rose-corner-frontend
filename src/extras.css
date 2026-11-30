@@ -1,6 +1,6 @@
-/* smooth scroll + offset so sections aren't hidden under sticky header */
+/* smooth scroll + offset so sections/cards aren't hidden under the sticky header */
 html { scroll-behavior: smooth; }
-section[id] { scroll-margin-top: 90px; }
+section[id], [id] { scroll-margin-top: 110px; }
 
 /* footer links */
 .footer-link { display: block; color: inherit; transition: color .2s; }
@@ -50,6 +50,12 @@ section[id] { scroll-margin-top: 90px; }
 }
 @media (max-width: 900px) {
   .hero .wrap { padding-left: 24px; }
+}
+
+/* highlight the card you jumped to from the menu */
+.card:target, .prod:target, .pillar:target, .tcard:target {
+  outline: 2px solid #de6b8b;
+  outline-offset: 4px;
 }
 
 /* floating WhatsApp */

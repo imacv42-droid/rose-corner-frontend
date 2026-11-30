@@ -57,9 +57,9 @@ export default function Footer() {
           ))}
         </div>
         <div className="fbottom">
-          <span>© 2025 Rose Corner Atelier. Certified temple-grade floristry.</span>
+          <span>© 2025 Rose Corner Flowers. Certified temple-grade floristry.</span>
           <div>
-            <span>Cold-chain express sourcing</span>
+            <span>Customer Satisfactions</span>
             <span>Pure natural threading</span>
             <span>Zero preservative bath</span>
           </div>
