@@ -70,8 +70,8 @@ export default function Header() {
   return (
     <header className="header" id="top">
       <div className="wrap header-inner">
-        <a href="#top" className="brand">
-          <div className="mark">R</div>
+        <a href="#top" className="brand" aria-label="Rose Corner home">
+          <img className="brand-logo" src="/images/logo.png" alt="Rose Corner logo" />
           <div>
             <div className="brand-name">Rose Corner</div>
             <small>Own Brand • South Gate, 2015</small>
