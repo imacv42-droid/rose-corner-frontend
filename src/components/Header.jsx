@@ -69,6 +69,16 @@ const menus = [
   },
 ];
 
+const svg = (d) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {d}
+  </svg>
+);
+
+const UserIcon = svg(<><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>);
+const HeartIcon = svg(<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" />);
+const BagIcon = svg(<><path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>);
+
 export default function Header() {
   const { items, remove, clear } = useWishlist();
   const cart = useCart();
@@ -109,15 +119,19 @@ export default function Header() {
         </nav>
 
         <div className="hright">
+          <a href="#contact" className="icon-btn" aria-label="Profile" title="Profile">
+            {UserIcon}
+          </a>
+
           <div className="wish-wrap">
             <button
               type="button"
-              className="wish-btn"
+              className="icon-btn"
               aria-label={`Wishlist, ${items.length} items`}
               aria-expanded={open}
               onClick={() => setOpen((o) => !o)}
             >
-              ♡
+              {HeartIcon}
               <span className="wish-count">{items.length}</span>
             </button>
 
@@ -150,11 +164,11 @@ export default function Header() {
 
           <button
             type="button"
-            className="wish-btn"
+            className="icon-btn"
             aria-label={`Cart, ${cart.count} items`}
             onClick={() => cart.setOpen(true)}
           >
-            🛍
+            {BagIcon}
             <span className="wish-count">{cart.count}</span>
           </button>
 
