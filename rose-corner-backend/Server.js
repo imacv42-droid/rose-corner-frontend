@@ -1,15 +1,21 @@
 import express from "express";
+import crypto from "crypto";
+import Razorpay from "razorpay";
 import "dotenv/config";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_URL;
-// Set to your Vercel site, e.g. https://rose-corner.vercel.app (or * while testing)
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "*";
+
+const rzp =
+  process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET
+    ? new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID, key_secret: process.env.RAZORPAY_KEY_SECRET })
+    : null;
 
 app.use(express.json());
 
-// CORS: lets the frontend (Vercel) call this API from the browser
+// CORS: lets the Vercel frontend call this API from the browser
 app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
@@ -19,10 +25,10 @@ app.use((req, res, next) => {
 });
 
 app.get("/", (req, res) => {
-  res.json({ status: "Rose Corner API running" });
+  res.json({ status: "Rose Corner API running", payments: !!rzp });
 });
 
-// Consultation form -> Apps Script -> Google Sheet "Responses"
+// Consultation form -> Apps Script -> Google Sheet
 app.post("/api/consult", async (req, res) => {
   const name = String(req.body?.name || "").trim();
   const email = String(req.body?.email || "").trim();
@@ -44,6 +50,46 @@ app.post("/api/consult", async (req, res) => {
     console.error("Apps Script error:", err);
     return res.status(502).json({ success: false, message: "Could not save your request." });
   }
+});
+
+// Razorpay: public key for the checkout popup
+app.get("/api/payment/key", (req, res) => {
+  res.json({ keyId: process.env.RAZORPAY_KEY_ID || "" });
+});
+
+// Razorpay: create an order for the cart total (amount in rupees)
+app.post("/api/payment/order", async (req, res) => {
+  if (!rzp) {
+    return res.status(500).json({ success: false, message: "Online payment not configured. Cash on delivery select pannunga." });
+  }
+  const amount = Math.round(Number(req.body?.amount));
+  if (!amount || amount < 1) {
+    return res.status(400).json({ success: false, message: "Invalid amount." });
+  }
+  try {
+    const order = await rzp.orders.create({
+      amount: amount * 100, // paise
+      currency: "INR",
+      receipt: "rc_" + Date.now(),
+    });
+    return res.json({ success: true, orderId: order.id, amount: order.amount, currency: order.currency });
+  } catch (err) {
+    console.error("Razorpay order error:", err);
+    return res.status(502).json({ success: false, message: "Could not start payment." });
+  }
+});
+
+// Razorpay: verify the payment signature after the customer pays
+app.post("/api/payment/verify", (req, res) => {
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+  if (!process.env.RAZORPAY_KEY_SECRET || !razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+    return res.status(400).json({ success: false });
+  }
+  const expected = crypto
+    .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
+    .update(razorpay_order_id + "|" + razorpay_payment_id)
+    .digest("hex");
+  return res.json({ success: expected === razorpay_signature });
 });
 
 app.listen(PORT, () => console.log(`Rose Corner API running on port ${PORT}`));

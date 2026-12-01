@@ -1,0 +1,36 @@
+.cart-overlay {
+  position: fixed; inset: 0; background: rgba(43, 29, 34, .45);
+  z-index: 100; display: flex; justify-content: flex-end;
+}
+.cart-drawer {
+  width: min(440px, 100%); height: 100%; background: #fff;
+  overflow-y: auto; padding: 22px; box-shadow: -10px 0 30px rgba(0,0,0,.15);
+  font-size: 14px;
+}
+.cart-head { display: flex; justify-content: space-between; align-items: center; }
+.cart-head h3 { font-family: 'Playfair Display', serif; font-weight: 600; color: #de6b8b; font-size: 22px; }
+.cart-x { border: none; background: none; font-size: 26px; cursor: pointer; color: #544344; }
+.cart-empty { color: #6f5d63; padding: 24px 0; }
+.cart-items { margin-top: 12px; }
+.cart-row { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #fbe6ec; }
+.cart-row img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+.cart-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.cart-info small { color: #c27d8e; }
+.qty { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.qty button { border: 1px solid #fad4df; background: #fff; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; color: #de6b8b; }
+.cart-del { width: auto !important; padding: 0 8px; font-size: 11px; color: #b3261e !important; margin-left: 6px; }
+.cart-total { display: flex; justify-content: space-between; padding: 14px 0; font-size: 16px; }
+.cart-total b { color: #de6b8b; font-family: 'Playfair Display', serif; }
+.checkout h4 { font-family: 'Playfair Display', serif; font-weight: 600; color: #de6b8b; margin: 16px 0 8px; font-size: 16px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid2 .full { grid-column: 1 / -1; }
+.checkout input, .checkout textarea {
+  width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #fad4df; border-radius: 8px; background: #fffafb;
+}
+.checkout textarea { min-height: 70px; resize: vertical; }
+.radio { display: flex; gap: 8px; align-items: center; padding: 6px 0; cursor: pointer; }
+.cart-msg { margin-top: 12px; padding: 10px; border-radius: 8px; font-size: 13px; }
+.cart-msg.err { background: #fdecea; color: #b3261e; }
+.cart-submit { width: 100%; margin-top: 14px; justify-content: center; padding: 14px; }
+.cart-clear { width: 100%; margin-top: 8px; border: none; background: none; color: #c27d8e; cursor: pointer; text-decoration: underline; font-size: 13px; }
+.cart-submit:disabled { opacity: .6; cursor: not-allowed; }

@@ -1,4 +1,7 @@
+import { useState } from "react";
 import "./Header.css";
+import { useWishlist } from "../WishlistContext.jsx";
+import { useCart } from "../CartContext.jsx";
 
 const menus = [
   { label: "Home", href: "#top" },
@@ -67,6 +70,11 @@ const menus = [
 ];
 
 export default function Header() {
+  const { items, remove, clear } = useWishlist();
+  const cart = useCart();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
   return (
     <header className="header" id="top">
       <div className="wrap header-inner">
@@ -101,6 +109,55 @@ export default function Header() {
         </nav>
 
         <div className="hright">
+          <div className="wish-wrap">
+            <button
+              type="button"
+              className="wish-btn"
+              aria-label={`Wishlist, ${items.length} items`}
+              aria-expanded={open}
+              onClick={() => setOpen((o) => !o)}
+            >
+              ♡
+              <span className="wish-count">{items.length}</span>
+            </button>
+
+            {open && (
+              <div className="wish-panel">
+                <h4>Your Wishlist</h4>
+                {items.length === 0 ? (
+                  <p className="wish-empty">Products-la ♡ heart click pannunga, idhu inga save aagum.</p>
+                ) : (
+                  items.map((i) => (
+                    <div className="wish-row" key={i.id}>
+                      <img src={i.img} alt="" />
+                      <div>
+                        <a href={`#${i.id}`} onClick={close}>{i.name}</a>
+                        <small>{i.price}</small>
+                      </div>
+                      <button type="button" className="wish-remove" aria-label="Remove" onClick={() => remove(i.id)}>×</button>
+                    </div>
+                  ))
+                )}
+                {items.length > 0 && (
+                  <div className="wish-foot">
+                    <button type="button" className="wish-clear" onClick={clear}>Clear all</button>
+                    <a className="btn btn-grad btn-sm" href="#contact" onClick={close}>Enquire</a>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="wish-btn"
+            aria-label={`Cart, ${cart.count} items`}
+            onClick={() => cart.setOpen(true)}
+          >
+            🛍
+            <span className="wish-count">{cart.count}</span>
+          </button>
+
           <a href="#contact" className="btn btn-grad btn-sm">Book Decoration</a>
         </div>
       </div>
