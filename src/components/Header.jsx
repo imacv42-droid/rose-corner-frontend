@@ -172,7 +172,6 @@ export default function Header() {
             <span className="wish-count">{cart.count}</span>
           </button>
 
-          <a href="#contact" className="btn btn-grad btn-sm">Book Decoration</a>
         </div>
       </div>
     </header>
