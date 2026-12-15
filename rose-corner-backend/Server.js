@@ -7,6 +7,12 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const APPS_SCRIPT_URL = process.env.APPS_SCRIPT_URL;
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "*";
+const PRODUCT_PRICES = {
+  "prod-maharani": 14500,
+  "prod-pon-alaipu": 8900,
+  "prod-kaathu-kuthu": 3400,
+  "prod-simmaasanam": 6200,
+};
 
 const rzp =
   process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET
@@ -57,14 +63,23 @@ app.get("/api/payment/key", (req, res) => {
   res.json({ keyId: process.env.RAZORPAY_KEY_ID || "" });
 });
 
-// Razorpay: create an order for the cart total (amount in rupees)
+// Razorpay: calculate the order total from the server's product price list.
 app.post("/api/payment/order", async (req, res) => {
   if (!rzp) {
     return res.status(500).json({ success: false, message: "Online payment not configured. Cash on delivery select pannunga." });
   }
-  const amount = Math.round(Number(req.body?.amount));
-  if (!amount || amount < 1) {
-    return res.status(400).json({ success: false, message: "Invalid amount." });
+  const items = req.body?.items;
+  if (!Array.isArray(items) || !items.length || items.length > 50) {
+    return res.status(400).json({ success: false, message: "Invalid cart." });
+  }
+  let amount = 0;
+  for (const item of items) {
+    const id = String(item?.id || "");
+    const qty = Number(item?.qty);
+    if (!Object.hasOwn(PRODUCT_PRICES, id) || !Number.isInteger(qty) || qty < 1 || qty > 20) {
+      return res.status(400).json({ success: false, message: "Invalid cart item." });
+    }
+    amount += PRODUCT_PRICES[id] * qty;
   }
   try {
     const order = await rzp.orders.create({

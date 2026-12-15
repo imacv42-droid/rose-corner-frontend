@@ -57,7 +57,7 @@ export default function Cart() {
     const orderRes = await fetch(`${API}/api/payment/order`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ amount: total }),
+      body: JSON.stringify({ items: items.map(({ id, qty }) => ({ id, qty })) }),
     });
     const order = await orderRes.json();
     if (!order.success) throw new Error(order.message || "Payment start aagala");

@@ -58,6 +58,19 @@ section[id], [id] { scroll-margin-top: 110px; }
   outline-offset: 4px;
 }
 
+/* Product discovery controls */
+.shop-tools { display: flex; justify-content: space-between; align-items: center; gap: 14px; max-width: 900px; margin: 0 auto 24px; }
+.shop-search { flex: 1; margin: 0; }
+.shop-search input { background: #fff; }
+.shop-sort { display: flex; align-items: center; gap: 8px; margin: 0; white-space: nowrap; }
+.shop-sort select { font: inherit; font-size: 13px; padding: 10px 12px; border: 1px solid var(--pink-line); border-radius: 8px; background: #fff; color: var(--ink); }
+.shop-empty { padding: 28px; text-align: center; color: var(--pink-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@media (max-width: 600px) {
+  .shop-tools { align-items: stretch; flex-direction: column; }
+  .shop-sort { justify-content: space-between; }
+}
+
 /* floating WhatsApp */
 .wa-float {
   position: fixed;

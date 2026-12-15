@@ -4,6 +4,8 @@ This add-on adds a shopping cart, checkout, and payment to the Rose Corner websi
 
 What it includes:
 - Add to cart on product cards
+- Product search and price sorting
+- Responsive mobile navigation
 - Cart drawer with quantity change and remove
 - Checkout form (name, phone, address, pincode, delivery date, notes)
 - Payment choice: Online (Razorpay) or Cash on delivery / WhatsApp
@@ -84,16 +86,13 @@ Vercel redeploys automatically. VITE_API_URL must already point to the Render ba
 
 ## Known limits (Phase 1)
 
-- Prices are read from the frontend. Before going live, the backend must check prices from its own product list.
+- Online payment totals are calculated from the backend product price list; keep it in sync with the storefront catalog.
 - Orders are sent to WhatsApp only. They are not saved to the Google Sheet yet.
-- Mobile hamburger menu is not included yet.
 - Privacy Policy, Terms, Refund and Shipping pages are not included yet. Razorpay live mode needs them.
 - Live payments need Razorpay KYC, GSTIN and bank details.
 
 ## Next phase
 
-- Mobile hamburger menu
 - Legal pages (Privacy, Terms, Refund, Shipping)
 - Save orders to Google Sheet
-- Server-side price check
 - Admin page for order status

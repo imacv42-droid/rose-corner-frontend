@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useWishlist } from "../WishlistContext.jsx";
 import { useCart } from "../CartContext.jsx";
 
@@ -13,9 +13,19 @@ const products = [
 
 export default function Shop() {
   const [active, setActive] = useState(filters[0]);
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("featured");
   const { has, toggle } = useWishlist();
   const { add, items } = useCart();
-  const visible = active === filters[0] ? products : products.filter((p) => p.filter === active);
+  const visible = useMemo(() => {
+    const matching = products.filter((p) =>
+      (active === filters[0] || p.filter === active) &&
+      `${p.name} ${p.desc} ${p.tags.join(" ")}`.toLowerCase().includes(query.trim().toLowerCase())
+    );
+    if (sort === "price-low") matching.sort((a, b) => a.value - b.value);
+    if (sort === "price-high") matching.sort((a, b) => b.value - a.value);
+    return matching;
+  }, [active, query, sort]);
 
   return (
     <section id="shop" className="section shop">
@@ -30,6 +40,20 @@ export default function Shop() {
           {filters.map((f) => (
             <button key={f} className={`chip ${active === f ? "on" : ""}`} onClick={() => setActive(f)}>{f}</button>
           ))}
+        </div>
+
+        <div className="shop-tools">
+          <label className="shop-search">
+            <span className="sr-only">Search garlands</span>
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search garlands..." />
+          </label>
+          <label className="shop-sort">Sort by
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+            </select>
+          </label>
         </div>
 
         <div className="grid4">
@@ -74,6 +98,7 @@ export default function Shop() {
             );
           })}
         </div>
+        {visible.length === 0 && <p className="shop-empty" role="status">No garlands match your search. Try another name or collection.</p>}
 
         <div className="fitting" id="fitting">
           <div>

@@ -118,6 +118,17 @@ export default function Header() {
           )}
         </nav>
 
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span></span><span></span><span></span>
+        </button>
+
         <div className="hright">
           <a href="#contact" className="icon-btn" aria-label="Profile" title="Profile">
             {UserIcon}
@@ -174,6 +185,9 @@ export default function Header() {
 
         </div>
       </div>
+      {open && <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
+        {menus.map((menu) => <a key={menu.label} href={menu.href} onClick={close}>{menu.label}</a>)}
+      </nav>}
     </header>
   );
 }
